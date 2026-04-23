@@ -2,6 +2,7 @@
 TESTING_en.md
 README_en.md
 docs/reference.drawio.svg
+docs/networking.md
 
 # Terraform (iac/ directory)
 iac/.terraform/

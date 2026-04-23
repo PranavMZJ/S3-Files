@@ -62,10 +62,11 @@ graph TB
 │   ├── outputs.tf          # 出力値
 │   ├── versions.tf         # Provider設定
 │   └── terraform.tfvars.example
-├── TESTING.md              # テスト手順書（日本語）
-├── TESTING_en.md           # テスト手順書（英語）
-├── README.md               # 本ファイル（日本語）
-└── README_en.md            # 英語版README
+├── docs/
+│   ├── networking_ja.md    # ネットワーク & セキュリティグループ解説
+│   └── architecture.drawio # アーキテクチャ図（draw.io）
+├── TESTING.md              # テスト手順書
+└── README.md               # 本ファイル
 ```
 
 ### 構築されるリソース
@@ -88,7 +89,8 @@ graph TB
 - AWS Provider >= 6.41.0（S3 Files ネイティブリソース対応）
 - AWS プロファイル `terraform` が設定済み
 - デフォルト VPC が存在すること
-- EC2 キーペアが作成済みであること
+
+> キーペアは不要です。EC2 Instance Connect を使用します。
 
 ## クイックスタート
 
@@ -114,12 +116,6 @@ aws s3 rm s3://<BUCKET_NAME> --recursive --profile terraform
 cd iac
 terraform destroy
 ```
-
-## MZJ チームルール
-
-- **タグ付け必須:** すべてのリソースに `User`（IAM Username）と `Project` タグを付与
-- **命名規則:** `<Username>-<Project>-<用途>` の形式でリソース名を設定
-- 詳細は [メンバーガイド](MZJ-IAM/guide-member-ja%20(1).md) を参照
 
 ## 参考リンク
 1. [S3 バケットがファイルシステムとしてアクセス可能に](https://aws.amazon.com/jp/blogs/news/launching-s3-files-making-s3-buckets-accessible-as-file-systems/)
