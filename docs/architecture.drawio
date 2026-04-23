@@ -1,0 +1,174 @@
+<mxfile host="app.diagrams.net" agent="Kiro" version="24.0.0">
+  <diagram name="S3 Files MVP Architecture" id="s3files-mvp">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- AWS Cloud -->
+        <mxCell id="aws-cloud" value="AWS Cloud" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1160" height="740" as="geometry" />
+        </mxCell>
+
+        <!-- Region -->
+        <mxCell id="region" value="ap-northeast-1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=1;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="20" y="40" width="1110" height="670" as="geometry" />
+        </mxCell>
+
+        <!-- VPC -->
+        <mxCell id="vpc" value="&lt;font color=&quot;#1325FF&quot;&gt;Default VPC&lt;/font&gt;" style="sketch=0;outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc;strokeColor=#3E1DFF;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#879196;dashed=0;container=1;" vertex="1" parent="region">
+          <mxGeometry x="20" y="40" width="500" height="580" as="geometry" />
+        </mxCell>
+
+        <!-- AZ-a -->
+        <mxCell id="az-a" value="ap-northeast-1a" style="sketch=0;outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_availability_zone;strokeColor=#1A1A1A;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#545B64;dashed=1;container=1;" vertex="1" parent="vpc">
+          <mxGeometry x="20" y="40" width="450" height="510" as="geometry" />
+        </mxCell>
+
+        <!-- Subnet AZ-a -->
+        <mxCell id="subnet-a" value="&lt;span style=&quot;font-size: 11px;&quot;&gt;Subnet (AZ-a)&lt;/span&gt;" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#7AA116;fillColor=#F2F6E8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;" vertex="1" parent="az-a">
+          <mxGeometry x="15" y="40" width="410" height="450" as="geometry" />
+        </mxCell>
+
+        <!-- EC2 Instance icon -->
+        <mxCell id="ec2" value="" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="subnet-a">
+          <mxGeometry x="60" y="50" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2-label" value="EC2 Instance&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Amazon Linux 2023&lt;br&gt;amazon-efs-utils&lt;/font&gt;" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="subnet-a">
+          <mxGeometry x="20" y="115" width="140" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- EC2 SG badge -->
+        <mxCell id="ec2-sg" value="EC2 Security Group&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;Out: NFS 2049 → Mount Target SG&lt;br&gt;Out: HTTPS 443 → 0.0.0.0/0&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;verticalAlign=middle;" vertex="1" parent="subnet-a">
+          <mxGeometry x="15" y="180" width="230" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Mount Target icon -->
+        <mxCell id="mt" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.endpoint;" vertex="1" parent="subnet-a">
+          <mxGeometry x="60" y="280" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mt-label" value="Mount Target&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;(ENI)&lt;/font&gt;" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="subnet-a">
+          <mxGeometry x="30" y="345" width="120" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Mount Target SG badge -->
+        <mxCell id="mt-sg" value="Mount Target Security Group&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;In: NFS 2049 ← EC2 Security Group&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=10;verticalAlign=middle;" vertex="1" parent="subnet-a">
+          <mxGeometry x="15" y="385" width="230" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- NFS arrow EC2 → Mount Target -->
+        <mxCell id="nfs-arrow" value="NFS :2049" style="endArrow=classic;html=1;rounded=0;strokeColor=#FF0000;fontColor=#FF0000;fontSize=10;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="subnet-a" source="ec2" target="mt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- S3 Files File System -->
+        <mxCell id="s3files-fs" value="" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" vertex="1" parent="region">
+          <mxGeometry x="620" y="80" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s3files-fs-label" value="S3 Files&lt;br&gt;File System" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=1;" vertex="1" parent="region">
+          <mxGeometry x="595" y="145" width="110" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Access Point -->
+        <mxCell id="ap" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.s3_access_points;" vertex="1" parent="region">
+          <mxGeometry x="625" y="210" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ap-label" value="Access Point&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;POSIX uid/gid&lt;/font&gt;" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="region">
+          <mxGeometry x="595" y="265" width="110" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- S3 Bucket -->
+        <mxCell id="s3-bucket" value="" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" vertex="1" parent="region">
+          <mxGeometry x="620" y="360" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-bucket-label" value="S3 Bucket&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;versioned + SSE-S3&lt;/font&gt;" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontStyle=1;" vertex="1" parent="region">
+          <mxGeometry x="590" y="425" width="120" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- IAM Roles box -->
+        <mxCell id="iam-box" value="IAM Roles" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;fontStyle=1;verticalAlign=top;container=1;" vertex="1" parent="region">
+          <mxGeometry x="820" y="60" width="260" height="240" as="geometry" />
+        </mxCell>
+
+        <!-- EC2 Role -->
+        <mxCell id="ec2-role-icon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.role;" vertex="1" parent="iam-box">
+          <mxGeometry x="15" y="40" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2-role-label" value="EC2 Role&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;AmazonS3FilesClientFullAccess&lt;br&gt;S3 Read (inline)&lt;br&gt;AmazonSSMManagedInstanceCore&lt;br&gt;AmazonElasticFileSystemsUtils&lt;/font&gt;" style="text;strokeColor=none;align=left;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;" vertex="1" parent="iam-box">
+          <mxGeometry x="65" y="30" width="185" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- FS Role -->
+        <mxCell id="fs-role-icon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.role;" vertex="1" parent="iam-box">
+          <mxGeometry x="15" y="140" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="fs-role-label" value="File System Role&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;S3 Read/Write (inline)&lt;br&gt;EventBridge Manage (inline)&lt;br&gt;Assumed by: elasticfilesystem.amazonaws.com&lt;/font&gt;" style="text;strokeColor=none;align=left;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;" vertex="1" parent="iam-box">
+          <mxGeometry x="65" y="130" width="185" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- EventBridge -->
+        <mxCell id="eventbridge" value="" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.eventbridge;" vertex="1" parent="region">
+          <mxGeometry x="820" y="380" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="eb-label" value="EventBridge&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;DO-NOT-DELETE-S3-Files-*&lt;br&gt;(detects S3 changes)&lt;/font&gt;" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;" vertex="1" parent="region">
+          <mxGeometry x="785" y="435" width="120" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- Connections -->
+
+        <!-- Mount Target → File System -->
+        <mxCell id="mt-to-fs" value="" style="endArrow=classic;html=1;rounded=1;strokeColor=#7AA116;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="region" source="mt" target="s3files-fs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- File System → Access Point -->
+        <mxCell id="fs-to-ap" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#999999;dashed=1;" edge="1" parent="region" source="s3files-fs" target="ap">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- File System ↔ S3 Bucket (sync) -->
+        <mxCell id="sync" value="sync (~1 min)" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#0000FF;fontColor=#0000FF;fontSize=10;fontStyle=1;strokeWidth=2;" edge="1" parent="region" source="s3files-fs" target="s3-bucket">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- S3 Bucket → EventBridge (S3 event notification) -->
+        <mxCell id="s3-to-eb" value="S3 event" style="endArrow=classic;html=1;rounded=1;strokeColor=#E7157B;fontColor=#E7157B;fontSize=9;dashed=1;" edge="1" parent="region" source="s3-bucket" target="eventbridge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- EventBridge → File System (trigger sync) -->
+        <mxCell id="eb-to-fs" value="trigger sync" style="endArrow=classic;html=1;rounded=1;strokeColor=#E7157B;fontColor=#E7157B;fontSize=9;dashed=1;" edge="1" parent="region" source="eventbridge" target="s3files-fs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- EC2 → EC2 Role (dashed) -->
+        <mxCell id="ec2-to-role" value="instance profile" style="endArrow=classic;html=1;rounded=1;strokeColor=#DD344C;dashed=1;fontSize=9;fontColor=#DD344C;" edge="1" parent="region" source="ec2" target="ec2-role-icon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- File System → FS Role (dashed) -->
+        <mxCell id="fs-to-fsrole" value="assumes" style="endArrow=classic;html=1;rounded=1;strokeColor=#DD344C;dashed=1;fontSize=9;fontColor=#DD344C;" edge="1" parent="region" source="s3files-fs" target="fs-role-icon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend" value="Legend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=11;fontStyle=1;verticalAlign=top;container=1;" vertex="1" parent="region">
+          <mxGeometry x="820" y="500" width="260" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" value="── NFS traffic (TCP 2049)" style="text;strokeColor=none;align=left;fillColor=none;html=1;verticalAlign=middle;rounded=0;fontSize=10;fontColor=#FF0000;" vertex="1" parent="legend">
+          <mxGeometry x="10" y="25" width="230" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" value="◄► S3 sync (bidirectional, ~1 min)" style="text;strokeColor=none;align=left;fillColor=none;html=1;verticalAlign=middle;rounded=0;fontSize=10;fontColor=#0000FF;" vertex="1" parent="legend">
+          <mxGeometry x="10" y="50" width="230" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" value="- - IAM role assumption" style="text;strokeColor=none;align=left;fillColor=none;html=1;verticalAlign=middle;rounded=0;fontSize=10;fontColor=#DD344C;" vertex="1" parent="legend">
+          <mxGeometry x="10" y="75" width="230" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" value="- - EventBridge S3 change detection" style="text;strokeColor=none;align=left;fillColor=none;html=1;verticalAlign=middle;rounded=0;fontSize=10;fontColor=#E7157B;" vertex="1" parent="legend">
+          <mxGeometry x="10" y="100" width="230" height="20" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

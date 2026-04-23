@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Terraform Format on Create",
+  "description": "Runs terraform fmt -diff before any write operation on .tf files to ensure consistent formatting.",
+  "version": "1",
+  "when": {
+    "type": "fileCreated",
+    "patterns": [
+      "*.tf"
+    ]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "cd iac && terraform fmt -diff"
+  }
+}

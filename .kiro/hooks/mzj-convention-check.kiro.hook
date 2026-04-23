@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "MZJ Convention Check",
+  "description": "When a .tf file is edited, reviews the Terraform code to ensure it follows MZJ team naming and tagging conventions.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.tf"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Check that the Terraform code being written follows MZJ team conventions:\\n1. All resources must have User and Project tags (via default_tags or explicit tags)\\n2. Resource naming follows <Username>-<Project>-<Purpose> pattern\\n3. S3 bucket names use lowercase only\\n4. IAM roles created by members must have MZJTeamBoundary\\n5. AWS provider uses profile = \\\"terraform\\\"\\n6. Variables have description and type defined\\nIf any convention is violated, suggest the fix."
+  }
+}

@@ -1,0 +1,21 @@
+/MZJ-IAM
+TESTING_en.md
+README_en.md
+docs/reference.drawio.svg
+
+# Terraform (iac/ directory)
+iac/.terraform/
+iac/*.tfstate
+iac/*.tfstate.*
+iac/*.tfvars
+!iac/terraform.tfvars.example
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*.tfplan
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "README Sync",
+  "description": "When README.md or README_en.md is saved, automatically syncs the other file to match. README.md is Japanese, README_en.md is English — structure and content must stay identical.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "README.md",
+      "README_en.md"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A README file was just saved. You must now sync the other README immediately:\n\n- If README_en.md was edited: update README.md to match (translate changes to Japanese)\n- If README.md was edited: update README_en.md to match (translate changes to English)\n\nRules:\n1. Both files must have identical structure: same sections, same headings order, same code blocks, same links\n2. Only the human-readable text is translated — code blocks, commands, file paths, URLs, and resource names stay unchanged\n3. Do not ask for confirmation — read both files, identify the diff, and apply the changes now"
+  }
+}

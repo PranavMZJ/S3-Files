@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Terraform Validate on Save",
+  "description": "Runs terraform validate and terraform fmt -check when any .tf file is saved to catch syntax errors and formatting issues early.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.tf"
+    ]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "cd iac && terraform validate && terraform fmt -check"
+  }
+}
